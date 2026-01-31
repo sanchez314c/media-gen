@@ -1,0 +1,43 @@
+{
+  "name": "media-gen",
+  "version": "0.1.0",
+  "description": "Multi-Provider AI Video Generation Studio with Cross-Provider Relay",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev"
+  },
+  "keywords": ["video-generation", "ai", "veo", "grok", "electron"],
+  "author": {
+    "name": "Jason Michaels",
+    "email": "sanchez314c@jasonpaulmichaels.co"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^39.0.0",
+    "electron-builder": "^26.0.12"
+  },
+  "dependencies": {
+    "electron-store": "^11.0.2"
+  },
+  "build": {
+    "appId": "com.mediagen.app",
+    "productName": "Media Gen",
+    "directories": {
+      "output": "dist",
+      "buildResources": "resources"
+    },
+    "files": [
+      "src/**/*",
+      "resources/**/*",
+      "package.json"
+    ],
+    "linux": {
+      "icon": "resources/icons",
+      "category": "Utility",
+      "target": [
+        { "target": "AppImage", "arch": ["x64"] }
+      ]
+    }
+  }
+}
