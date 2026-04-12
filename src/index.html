@@ -1,0 +1,1660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Gen</title>
+    <style>
+        /* ═══════════════════════════════════════════════════════════════
+           NEO-NOIR GLASS MONITOR — Design System Compliant
+           Reference: ~/.claude/commands/design-system-elements.md
+        ═══════════════════════════════════════════════════════════════ */
+
+        :root {
+            --bg-void: #0a0b0e;
+            --bg-surface: #111214;
+            --bg-card: #141518;
+            --bg-card-hover: #1a1b1f;
+            --bg-sidebar: #0d0e10;
+            --bg-tertiary: #18191c;
+            --bg-input: #18191c;
+            --bg-modal: rgba(10, 11, 14, 0.94);
+            --text-primary: #e8e8ec;
+            --text-secondary: #9a9aa6;
+            --text-muted: #5c5c6a;
+            --text-heading: #f4f4f7;
+            --text-accent: #14b8a6;
+            --accent-teal: #14b8a6;
+            --accent-teal-dim: rgba(20, 184, 166, 0.12);
+            --accent-teal-glow: rgba(20, 184, 166, 0.25);
+            --accent-teal-hover: #0d9488;
+            --accent-blue: #06b6d4;
+            --accent-purple: #8b5cf6;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --error: #ef4444;
+            --border-subtle: #1e1e24;
+            --border-light: #2a2a30;
+            --border-focus: #14b8a6;
+            --gradient-primary: linear-gradient(135deg, #14b8a6, #06b6d4);
+            --gradient-card: linear-gradient(145deg, #141518, #18191c);
+            --gradient-sidebar: linear-gradient(180deg, #0d0e10, #0a0b0e);
+            --gradient-bg: linear-gradient(160deg, #0a0b0e, #0f1012);
+            --gradient-button: linear-gradient(135deg, #14b8a6, #0d9488);
+            --shadow-card: 0 2px 4px rgba(0,0,0,0.15), 0 4px 12px rgba(0,0,0,0.2), 0 8px 24px rgba(0,0,0,0.15);
+            --shadow-glow: 0 0 16px rgba(20, 184, 166, 0.15);
+            --radius-sm: 6px;
+            --radius-md: 10px;
+            --radius-card: 14px;
+            --radius-button: 10px;
+            --radius-input: 10px;
+            --radius-xl: 20px;
+            --transition-fast: 150ms ease;
+            --transition-normal: 250ms ease;
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            background: transparent !important;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', Roboto, sans-serif;
+            color: var(--text-primary);
+            overflow: hidden;
+            -webkit-font-smoothing: antialiased;
+            padding: 16px;
+            height: 100vh;
+            box-sizing: border-box;
+            -webkit-app-region: drag;
+        }
+
+        /* ═══════════════════════════════════════════════════════════════
+           APP CONTAINER
+        ═══════════════════════════════════════════════════════════════ */
+
+        .app-container {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            background: var(--gradient-bg);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .sidebar, .main-content, .title-bar-controls, .status-bar {
+            -webkit-app-region: no-drag;
+        }
+
+        /* ═══════════════════════════════════════════════════════════════
+           TITLE BAR
+        ═══════════════════════════════════════════════════════════════ */
+
+        .title-bar {
+            display: flex;
+            align-items: center;
+            height: 48px;
+            padding: 0 16px;
+            -webkit-app-region: drag;
+            z-index: 50;
+            background: transparent;
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .title-bar .app-icon {
+            height: 18px;
+            width: auto;
+            margin-right: 8px;
+            object-fit: contain;
+            -webkit-app-region: no-drag;
+        }
+
+        .title-bar .app-name {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--accent-teal);
+            margin-right: 8px;
+            white-space: nowrap;
+        }
+
+        .title-bar .app-tagline {
+            font-size: 12px;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        .title-bar .spacer {
+            flex: 1;
+        }
+
+        .title-bar-controls {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            -webkit-app-region: no-drag;
+            z-index: 200;
+        }
+
+        .title-bar-actions {
+            display: flex;
+            align-items: center;
+            gap: 2px;
+            margin-right: 10px;
+        }
+
+        .title-bar-window-controls {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .title-bar-action {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4px;
+            transition: color var(--transition-fast);
+            -webkit-app-region: no-drag;
+        }
+
+        .title-bar-action:hover {
+            color: var(--text-primary);
+        }
+
+        .title-bar-action.about-btn:hover {
+            color: var(--accent-teal);
+        }
+
+        .title-bar-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text-muted);
+            font-size: 13px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all var(--transition-fast);
+            -webkit-app-region: no-drag;
+        }
+
+        .title-bar-btn:hover {
+            background: rgba(255, 255, 255, 0.12);
+            color: var(--text-primary);
+        }
+
+        .title-bar-btn.close-btn:hover {
+            background: var(--error);
+            color: #fff;
+        }
+
+        /* ═══════════════════════════════════════════════════════════════
+           MAIN BODY (sidebar + content)
+        ═══════════════════════════════════════════════════════════════ */
+
+        .app-body {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+            min-height: 0;
+        }
+
+        /* ═══════════════════════════════════════════════════════════════
+           SIDEBAR
+        ═══════════════════════════════════════════════════════════════ */
+
+        .sidebar {
+            width: 200px;
+            min-width: 200px;
+            background: var(--gradient-sidebar);
+            border-right: 1px solid var(--border-subtle);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .sidebar-nav {
+            padding: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: var(--radius-sm);
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            font-size: 13px;
+            font-weight: 500;
+            border: none;
+            background: none;
+            width: 100%;
+            text-align: left;
+        }
+
+        .nav-item:hover {
+            background: var(--glass-bg);
+            color: var(--text-primary);
+        }
+
+        .nav-item.active {
+            background: var(--accent-teal-dim);
+            color: var(--accent-teal);
+        }
+
+        .nav-item svg {
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+        }
+
+        .sidebar-divider {
+            height: 1px;
+            background: var(--border-subtle);
+            margin: 8px 12px;
+        }
+
+        .sidebar-section-label {
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            padding: 8px 12px 4px;
+        }
+
+        /* Segment Timeline in sidebar */
+        .segment-timeline {
+            flex: 1;
+            overflow-y: auto;
+            padding: 4px 8px;
+        }
+
+        .segment-timeline::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .segment-timeline::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .segment-timeline::-webkit-scrollbar-thumb {
+            background: #2a2a32;
+            border-radius: 2px;
+        }
+
+        .segment-timeline::-webkit-scrollbar-thumb:hover {
+            background: #3a3a44;
+        }
+
+        .timeline-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 10px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            margin-bottom: 2px;
+            position: relative;
+        }
+
+        .timeline-item:hover {
+            background: var(--glass-bg);
+        }
+
+        .timeline-item.active {
+            background: var(--accent-teal-dim);
+        }
+
+        .timeline-index {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            font-weight: 700;
+            flex-shrink: 0;
+            background: var(--bg-tertiary);
+            color: var(--text-muted);
+            border: 1px solid var(--border-subtle);
+        }
+
+        .timeline-item.status-complete .timeline-index {
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--success);
+            border-color: rgba(16, 185, 129, 0.3);
+        }
+
+        .timeline-item.status-generating .timeline-index {
+            background: var(--accent-teal-dim);
+            color: var(--accent-teal);
+            border-color: var(--accent-teal-glow);
+            animation: pulse-glow 1.5s ease-in-out infinite;
+        }
+
+        .timeline-item.status-error .timeline-index {
+            background: rgba(239, 68, 68, 0.15);
+            color: var(--error);
+            border-color: rgba(239, 68, 68, 0.3);
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 4px var(--accent-teal-dim); }
+            50% { box-shadow: 0 0 12px var(--accent-teal-glow); }
+        }
+
+        .timeline-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .timeline-label {
+            font-size: 11px;
+            color: var(--text-secondary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .timeline-provider {
+            font-size: 9px;
+            font-weight: 600;
+            padding: 1px 5px;
+            border-radius: 3px;
+            display: inline-block;
+            margin-top: 2px;
+        }
+
+        .provider-veo {
+            background: var(--accent-teal-dim);
+            color: var(--accent-teal);
+        }
+
+        .provider-grok {
+            background: rgba(139, 92, 246, 0.15);
+            color: var(--accent-purple);
+        }
+
+        .timeline-status-icon {
+            font-size: 12px;
+            flex-shrink: 0;
+        }
+
+        .timeline-thumb {
+            width: 32px;
+            height: 24px;
+            border-radius: 3px;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        .timeline-progress {
+            position: absolute;
+            bottom: 0;
+            left: 10px;
+            right: 10px;
+            height: 2px;
+            background: var(--border-subtle);
+            border-radius: 1px;
+            overflow: hidden;
+        }
+
+        .timeline-progress-bar {
+            height: 100%;
+            background: var(--accent-teal);
+            border-radius: 1px;
+            width: 0%;
+            transition: width 300ms ease;
+        }
+
+        .sidebar-bottom {
+            padding: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        /* ═══════════════════════════════════════════════════════════════
+           MAIN CONTENT
+        ═══════════════════════════════════════════════════════════════ */
+
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            min-width: 0;
+        }
+
+        .view {
+            display: none;
+            flex-direction: column;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        .view.active {
+            display: flex;
+        }
+
+        /* ═══════════════════════════════════════════════════════════════
+           GENERATE VIEW
+        ═══════════════════════════════════════════════════════════════ */
+
+        .generate-view {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        .prompt-panel {
+            padding: 16px;
+            overflow-y: auto;
+            flex: 1;
+            min-height: 0;
+        }
+
+        .prompt-panel::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .prompt-panel::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .prompt-panel::-webkit-scrollbar-thumb {
+            background: #2a2a32;
+            border-radius: 3px;
+        }
+
+        .section-label {
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        .base-style-area {
+            margin-bottom: 16px;
+        }
+
+        .segment-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .segment-card {
+            background: var(--gradient-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-card);
+            padding: 12px;
+            position: relative;
+            transition: border-color var(--transition-fast);
+        }
+
+        .segment-card:hover {
+            border-color: var(--border-light);
+        }
+
+        .segment-card-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .segment-number {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--accent-teal);
+            background: var(--accent-teal-dim);
+            padding: 2px 8px;
+            border-radius: var(--radius-sm);
+        }
+
+        .segment-card-header .segment-controls {
+            display: flex;
+            gap: 6px;
+            flex: 1;
+        }
+
+        .segment-remove-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            padding: 4px;
+            transition: color var(--transition-fast);
+            margin-left: auto;
+        }
+
+        .segment-remove-btn:hover {
+            color: var(--error);
+        }
+
+        .segment-prompt-input {
+            width: 100%;
+            margin-top: 6px;
+        }
+
+        /* Options row below segments */
+        .options-row {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+
+        .option-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .option-label {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        /* First frame upload area */
+        .first-frame-area {
+            margin-bottom: 12px;
+        }
+
+        .upload-zone {
+            border: 1px dashed var(--border-light);
+            border-radius: var(--radius-card);
+            padding: 16px;
+            text-align: center;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            background: var(--bg-card);
+            position: relative;
+        }
+
+        .upload-zone:hover {
+            border-color: var(--accent-teal);
+            background: var(--accent-teal-dim);
+        }
+
+        .upload-zone.has-image {
+            padding: 8px;
+        }
+
+        .upload-zone-icon {
+            font-size: 24px;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .upload-zone-text {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .upload-zone-subtext {
+            font-size: 10px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .upload-preview {
+            max-height: 120px;
+            max-width: 100%;
+            border-radius: var(--radius-sm);
+            object-fit: contain;
+        }
+
+        .upload-clear-btn {
+            position: absolute;
+            top: 4px;
+            right: 4px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: rgba(0,0,0,0.7);
+            color: var(--text-muted);
+            border: none;
+            cursor: pointer;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all var(--transition-fast);
+        }
+
+        .upload-clear-btn:hover {
+            background: var(--error);
+            color: #fff;
+        }
+
+        /* Output directory */
+        .output-dir-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .output-dir-path {
+            flex: 1;
+            font-size: 12px;
+            color: var(--text-secondary);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            background: var(--bg-input);
+            padding: 8px 12px;
+            border-radius: var(--radius-input);
+            border: 1px solid var(--border-subtle);
+        }
+
+        /* Video preview panel */
+        .video-panel {
+            border-top: 1px solid var(--border-subtle);
+            padding: 12px 16px;
+            flex-shrink: 0;
+            min-height: 200px;
+            max-height: 50%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .video-container {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg-card);
+            border-radius: var(--radius-card);
+            overflow: hidden;
+            position: relative;
+            min-height: 140px;
+        }
+
+        .video-container video {
+            max-width: 100%;
+            max-height: 100%;
+            border-radius: var(--radius-card);
+        }
+
+        .video-placeholder {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            color: var(--text-muted);
+        }
+
+        .video-placeholder-icon {
+            font-size: 36px;
+            opacity: 0.4;
+        }
+
+        .video-placeholder-text {
+            font-size: 13px;
+        }
+
+        .video-controls-bar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 8px;
+            justify-content: center;
+        }
+
+        /* ═══════════════════════════════════════════════════════════════
+           PROJECTS VIEW
+        ═══════════════════════════════════════════════════════════════ */
+
+        .projects-view {
+            padding: 16px;
+            overflow-y: auto;
+        }
+
+        .projects-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+
+        .projects-header h2 {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-heading);
+        }
+
+        .projects-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .project-card {
+            display: flex;
+            align-items: center;
+            padding: 12px 14px;
+            background: var(--gradient-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-card);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .project-card:hover {
+            border-color: var(--border-light);
+            background: var(--bg-card-hover);
+        }
+
+        .project-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .project-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .project-meta {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .project-delete-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            padding: 6px;
+            transition: color var(--transition-fast);
+        }
+
+        .project-delete-btn:hover {
+            color: var(--error);
+        }
+
+        .projects-empty {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 48px 16px;
+            color: var(--text-muted);
+            gap: 8px;
+        }
+
+        .projects-empty-icon {
+            font-size: 36px;
+            opacity: 0.4;
+        }
+
+        /* ═══════════════════════════════════════════════════════════════
+           SETTINGS VIEW
+        ═══════════════════════════════════════════════════════════════ */
+
+        .settings-view {
+            padding: 16px;
+            overflow-y: auto;
+        }
+
+        .settings-view h2 {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-heading);
+            margin-bottom: 16px;
+        }
+
+        .settings-group {
+            margin-bottom: 20px;
+        }
+
+        .settings-group-title {
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+
+        .setting-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+
+        .setting-label {
+            font-size: 13px;
+            color: var(--text-secondary);
+            min-width: 130px;
+        }
+
+        .setting-input-wrap {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .api-key-toggle {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            padding: 4px 6px;
+            font-size: 13px;
+            transition: color var(--transition-fast);
+        }
+
+        .api-key-toggle:hover {
+            color: var(--text-primary);
+        }
+
+        /* ═══════════════════════════════════════════════════════════════
+           FORM ELEMENTS
+        ═══════════════════════════════════════════════════════════════ */
+
+        textarea, input[type="text"], input[type="password"] {
+            width: 100%;
+            background: var(--bg-input);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-input);
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 13px;
+            padding: 8px 12px;
+            resize: vertical;
+            outline: none;
+            transition: border-color var(--transition-fast);
+        }
+
+        textarea:focus, input[type="text"]:focus, input[type="password"]:focus {
+            border-color: var(--border-focus);
+        }
+
+        textarea::placeholder, input::placeholder {
+            color: var(--text-muted);
+        }
+
+        textarea.base-prompt {
+            min-height: 48px;
+            max-height: 100px;
+        }
+
+        textarea.segment-prompt {
+            min-height: 36px;
+            max-height: 80px;
+        }
+
+        select {
+            background: var(--bg-input);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-input);
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 12px;
+            padding: 6px 28px 6px 10px;
+            outline: none;
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%235c5c6a'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 10px center;
+            transition: border-color var(--transition-fast);
+        }
+
+        select:focus {
+            border-color: var(--border-focus);
+        }
+
+        /* Checkbox */
+        .checkbox-wrap {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .checkbox-wrap input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            accent-color: var(--accent-teal);
+            cursor: pointer;
+        }
+
+        /* ═══════════════════════════════════════════════════════════════
+           BUTTONS
+        ═══════════════════════════════════════════════════════════════ */
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 8px 16px;
+            border-radius: var(--radius-button);
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            border: none;
+            white-space: nowrap;
+        }
+
+        .btn-primary {
+            background: var(--gradient-button);
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            filter: brightness(1.1);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            filter: none;
+            box-shadow: none;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 1px solid var(--border-light);
+            color: var(--text-secondary);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent-teal);
+            color: var(--accent-teal);
+        }
+
+        .btn-danger {
+            background: transparent;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: var(--error);
+        }
+
+        .btn-danger:hover {
+            background: rgba(239, 68, 68, 0.1);
+            border-color: var(--error);
+        }
+
+        .btn-small {
+            padding: 5px 10px;
+            font-size: 11px;
+        }
+
+        .btn-full {
+            width: 100%;
+        }
+
+        .btn-icon {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            padding: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: color var(--transition-fast);
+        }
+
+        .btn-icon:hover {
+            color: var(--text-primary);
+        }
+
+        /* ═══════════════════════════════════════════════════════════════
+           STATUS BAR
+        ═══════════════════════════════════════════════════════════════ */
+
+        .status-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 28px;
+            padding: 0 16px;
+            background: var(--bg-card);
+            border-top: 1px solid var(--border-subtle);
+            flex-shrink: 0;
+        }
+
+        .status-bar-left {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .status-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--success);
+        }
+
+        .status-dot.warning {
+            background: var(--warning);
+        }
+
+        .status-dot.error {
+            background: var(--error);
+        }
+
+        .status-dot.generating {
+            background: var(--accent-teal);
+            animation: pulse-glow 1.5s ease-in-out infinite;
+        }
+
+        .status-bar-right {
+            font-size: 11px;
+            color: var(--accent-teal);
+        }
+
+        /* ═══════════════════════════════════════════════════════════════
+           MODALS
+        ═══════════════════════════════════════════════════════════════ */
+
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--bg-modal);
+            z-index: 500;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-card);
+            box-shadow: var(--shadow-card);
+            width: 100%;
+            max-width: 480px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .modal-header h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-heading);
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 16px;
+            padding: 4px;
+            transition: color var(--transition-fast);
+        }
+
+        .modal-close:hover {
+            color: var(--text-primary);
+        }
+
+        .modal-body {
+            padding: 16px;
+        }
+
+        .about-version {
+            font-size: 13px;
+            color: var(--accent-teal);
+            margin-bottom: 8px;
+        }
+
+        .about-desc {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
+
+        .about-credits {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .about-credits a {
+            color: var(--accent-teal);
+            text-decoration: none;
+        }
+
+        /* Settings modal shares styles with settings view */
+        .modal .settings-group {
+            margin-bottom: 16px;
+        }
+
+        .modal .setting-row {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 4px;
+        }
+
+        .modal .setting-label {
+            min-width: unset;
+        }
+
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            padding: 12px 16px;
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        /* ═══════════════════════════════════════════════════════════════
+           NOTIFICATIONS / TOASTS
+        ═══════════════════════════════════════════════════════════════ */
+
+        .toast-container {
+            position: fixed;
+            top: 32px;
+            right: 32px;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            pointer-events: none;
+        }
+
+        .toast {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 16px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-card);
+            font-size: 13px;
+            color: var(--text-primary);
+            pointer-events: auto;
+            animation: toast-in 250ms ease forwards;
+            max-width: 360px;
+        }
+
+        .toast.toast-out {
+            animation: toast-out 200ms ease forwards;
+        }
+
+        .toast-success {
+            border-left: 3px solid var(--success);
+        }
+
+        .toast-error {
+            border-left: 3px solid var(--error);
+        }
+
+        .toast-info {
+            border-left: 3px solid var(--accent-teal);
+        }
+
+        .toast-warning {
+            border-left: 3px solid var(--warning);
+        }
+
+        .toast-icon {
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        .toast-message {
+            flex: 1;
+            min-width: 0;
+            word-break: break-word;
+        }
+
+        @keyframes toast-in {
+            from { opacity: 0; transform: translateX(30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes toast-out {
+            from { opacity: 1; transform: translateX(0); }
+            to { opacity: 0; transform: translateX(30px); }
+        }
+
+        /* ═══════════════════════════════════════════════════════════════
+           PROGRESS BAR
+        ═══════════════════════════════════════════════════════════════ */
+
+        .progress-bar-wrap {
+            width: 100%;
+            height: 4px;
+            background: var(--border-subtle);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: var(--gradient-primary);
+            border-radius: 2px;
+            width: 0%;
+            transition: width 300ms ease;
+        }
+
+        /* ═══════════════════════════════════════════════════════════════
+           UTILITY
+        ═══════════════════════════════════════════════════════════════ */
+
+        .hidden {
+            display: none !important;
+        }
+
+        .text-teal {
+            color: var(--accent-teal);
+        }
+
+        .text-muted {
+            color: var(--text-muted);
+        }
+
+        .text-error {
+            color: var(--error);
+        }
+
+        .gap-sm {
+            gap: 6px;
+        }
+
+        .flex-row {
+            display: flex;
+            align-items: center;
+        }
+
+        .flex-col {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .flex-1 {
+            flex: 1;
+        }
+
+        .mb-8 {
+            margin-bottom: 8px;
+        }
+
+        .mb-12 {
+            margin-bottom: 12px;
+        }
+
+        .add-segment-row {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- TITLE BAR -->
+        <div class="title-bar">
+            <img class="app-icon" src="icon-titlebar.png" alt="" onerror="this.style.display='none'">
+            <span class="app-name">Media Gen</span>
+            <span class="app-tagline">Video Studio</span>
+            <div class="spacer"></div>
+            <div class="title-bar-controls">
+                <div class="title-bar-actions">
+                    <button class="title-bar-action about-btn" id="btn-about-open" title="About">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                    </button>
+                    <button class="title-bar-action settings-btn" id="btn-settings-open" title="Settings">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+                    </button>
+                </div>
+                <div class="title-bar-window-controls">
+                    <button class="title-bar-btn minimize-btn" id="btn-minimize" title="Minimize">&#x2500;</button>
+                    <button class="title-bar-btn maximize-btn" id="btn-maximize" title="Maximize">&#x25A1;</button>
+                    <button class="title-bar-btn close-btn" id="btn-close" title="Close">&#x2715;</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- APP BODY -->
+        <div class="app-body">
+            <!-- SIDEBAR -->
+            <div class="sidebar">
+                <nav class="sidebar-nav">
+                    <button class="nav-item active" data-view="generate">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+                        Generate
+                    </button>
+                    <button class="nav-item" data-view="projects">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg>
+                        Projects
+                    </button>
+                    <button class="nav-item" data-view="settings">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+                        Settings
+                    </button>
+                </nav>
+
+                <div class="sidebar-divider"></div>
+                <div class="sidebar-section-label">Segment Timeline</div>
+
+                <div class="segment-timeline" id="segment-timeline">
+                    <!-- Rendered by JS -->
+                </div>
+
+                <div class="sidebar-bottom">
+                    <button class="btn btn-primary btn-full btn-small" id="btn-generate-all" disabled>
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                        Generate All
+                    </button>
+                    <button class="btn btn-danger btn-full btn-small hidden" id="btn-cancel">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="4" width="16" height="16" rx="2"/></svg>
+                        Cancel
+                    </button>
+                </div>
+            </div>
+
+            <!-- MAIN CONTENT -->
+            <div class="main-content">
+                <!-- GENERATE VIEW -->
+                <div class="view active" id="view-generate">
+                    <div class="generate-view">
+                        <div class="prompt-panel">
+                            <!-- Base Style Prompt -->
+                            <div class="base-style-area">
+                                <div class="section-label">Base Style Prompt</div>
+                                <textarea class="base-prompt" id="input-base-style" placeholder="Global style applied to all segments, e.g. 'cinematic, shallow depth of field, warm tones'"></textarea>
+                            </div>
+
+                            <!-- Segments -->
+                            <div class="section-label">Segments</div>
+                            <div class="segment-list" id="segment-list">
+                                <!-- Rendered by JS -->
+                            </div>
+
+                            <div class="add-segment-row mb-12">
+                                <button class="btn btn-secondary btn-small" id="btn-add-segment">
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                                    Add Segment
+                                </button>
+                            </div>
+
+                            <!-- First Frame Upload -->
+                            <div class="first-frame-area">
+                                <div class="section-label">First Frame (Optional)</div>
+                                <div class="upload-zone" id="upload-zone">
+                                    <div class="upload-zone-icon" id="upload-icon">&#x1F3AC;</div>
+                                    <div class="upload-zone-text" id="upload-text">Click to select or drag an image</div>
+                                    <div class="upload-zone-subtext" id="upload-subtext">PNG, JPG, WEBP</div>
+                                </div>
+                            </div>
+
+                            <!-- Carry last frame checkbox -->
+                            <div class="options-row">
+                                <label class="checkbox-wrap">
+                                    <input type="checkbox" id="chk-carry-frame" checked>
+                                    Carry last frame between segments
+                                </label>
+                            </div>
+
+                            <!-- Output directory -->
+                            <div class="section-label">Output Directory</div>
+                            <div class="output-dir-row">
+                                <div class="output-dir-path" id="output-dir-display">~/Desktop</div>
+                                <button class="btn btn-secondary btn-small" id="btn-select-output">Browse</button>
+                            </div>
+                        </div>
+
+                        <!-- Video Preview -->
+                        <div class="video-panel">
+                            <div class="video-container" id="video-container">
+                                <video id="video-player" controls style="display:none;"></video>
+                                <div class="video-placeholder" id="video-placeholder">
+                                    <div class="video-placeholder-icon">&#x1F3AC;</div>
+                                    <div class="video-placeholder-text">Generate a video to preview it here</div>
+                                </div>
+                            </div>
+                            <div class="video-controls-bar">
+                                <button class="btn btn-secondary btn-small" id="btn-prev-segment" disabled>
+                                    <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="4" x2="5" y2="20" stroke="currentColor" stroke-width="3"/></svg>
+                                    Prev
+                                </button>
+                                <span class="text-muted" style="font-size:11px;" id="segment-indicator">-</span>
+                                <button class="btn btn-secondary btn-small" id="btn-next-segment" disabled>
+                                    Next
+                                    <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="4" x2="19" y2="20" stroke="currentColor" stroke-width="3"/></svg>
+                                </button>
+                                <button class="btn btn-primary btn-small hidden" id="btn-stitch">Stitch All</button>
+                                <button class="btn btn-secondary btn-small hidden" id="btn-open-folder">Open Folder</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PROJECTS VIEW -->
+                <div class="view" id="view-projects">
+                    <div class="projects-view">
+                        <div class="projects-header">
+                            <h2>Projects</h2>
+                            <button class="btn btn-primary btn-small" id="btn-save-project">Save Current</button>
+                        </div>
+                        <div id="projects-container">
+                            <!-- Rendered by JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SETTINGS VIEW -->
+                <div class="view" id="view-settings">
+                    <div class="settings-view">
+                        <h2>Settings</h2>
+
+                        <div class="settings-group">
+                            <div class="settings-group-title">API Keys</div>
+                            <div class="setting-row">
+                                <div class="setting-label">Gemini API Key</div>
+                                <div class="setting-input-wrap">
+                                    <input type="password" id="settings-gemini-key" placeholder="Enter Gemini API key">
+                                    <button class="api-key-toggle" data-target="settings-gemini-key" title="Show/Hide">&#x1F441;</button>
+                                </div>
+                            </div>
+                            <div class="setting-row">
+                                <div class="setting-label">xAI API Key</div>
+                                <div class="setting-input-wrap">
+                                    <input type="password" id="settings-xai-key" placeholder="Enter xAI API key">
+                                    <button class="api-key-toggle" data-target="settings-xai-key" title="Show/Hide">&#x1F441;</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="settings-group">
+                            <div class="settings-group-title">Defaults</div>
+                            <div class="setting-row">
+                                <div class="setting-label">Default Provider</div>
+                                <div class="setting-input-wrap">
+                                    <select id="settings-default-provider">
+                                        <option value="veo-3.1">Veo 3.1</option>
+                                        <option value="grok-video">Grok Video</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="setting-row">
+                                <div class="setting-label">Default Aspect Ratio</div>
+                                <div class="setting-input-wrap">
+                                    <select id="settings-default-ratio">
+                                        <option value="16:9">16:9 (Landscape)</option>
+                                        <option value="9:16">9:16 (Portrait)</option>
+                                        <option value="1:1">1:1 (Square)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="setting-row">
+                                <div class="setting-label">Output Directory</div>
+                                <div class="setting-input-wrap">
+                                    <div class="output-dir-path flex-1" id="settings-output-dir">~/Desktop</div>
+                                    <button class="btn btn-secondary btn-small" id="btn-settings-output-dir">Browse</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div style="margin-top: 16px;">
+                            <button class="btn btn-primary" id="btn-save-settings">Save Settings</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- STATUS BAR -->
+        <div class="status-bar">
+            <div class="status-bar-left">
+                <span class="status-dot" id="status-dot"></span>
+                <span id="status-text">Status: Ready | 0 segments</span>
+            </div>
+            <div class="status-bar-right">v0.1.0</div>
+        </div>
+    </div>
+
+    <!-- ABOUT MODAL -->
+    <div class="modal-overlay" id="modal-about">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>About Media Gen</h3>
+                <button class="modal-close" id="btn-about-close">&#x2715;</button>
+            </div>
+            <div class="modal-body">
+                <div class="about-version">v0.1.0</div>
+                <div class="about-desc">
+                    Multi-provider AI video generation studio with cross-provider relay and segment stitching. Generate videos using Veo 3.1 and Grok Video, chain segments with automatic last-frame carry, and produce final stitched output.
+                </div>
+                <div class="about-credits">
+                    Built by <a href="#" id="link-author">Jason Michaels</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SETTINGS MODAL -->
+    <div class="modal-overlay" id="modal-settings">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Settings</h3>
+                <button class="modal-close" id="btn-modal-settings-close">&#x2715;</button>
+            </div>
+            <div class="modal-body">
+                <div class="settings-group">
+                    <div class="settings-group-title">API Keys</div>
+                    <div class="setting-row">
+                        <div class="setting-label">Gemini API Key</div>
+                        <div class="setting-input-wrap">
+                            <input type="password" id="modal-gemini-key" placeholder="Enter Gemini API key">
+                            <button class="api-key-toggle" data-target="modal-gemini-key" title="Show/Hide">&#x1F441;</button>
+                        </div>
+                    </div>
+                    <div class="setting-row">
+                        <div class="setting-label">xAI API Key</div>
+                        <div class="setting-input-wrap">
+                            <input type="password" id="modal-xai-key" placeholder="Enter xAI API key">
+                            <button class="api-key-toggle" data-target="modal-xai-key" title="Show/Hide">&#x1F441;</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="settings-group">
+                    <div class="settings-group-title">Defaults</div>
+                    <div class="setting-row">
+                        <div class="setting-label">Default Provider</div>
+                        <div class="setting-input-wrap">
+                            <select id="modal-default-provider">
+                                <option value="veo-3.1">Veo 3.1</option>
+                                <option value="grok-video">Grok Video</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="setting-row">
+                        <div class="setting-label">Default Aspect Ratio</div>
+                        <div class="setting-input-wrap">
+                            <select id="modal-default-ratio">
+                                <option value="16:9">16:9 (Landscape)</option>
+                                <option value="9:16">9:16 (Portrait)</option>
+                                <option value="1:1">1:1 (Square)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="btn-modal-settings-cancel">Cancel</button>
+                <button class="btn btn-primary" id="btn-modal-settings-save">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST CONTAINER -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="renderer.js"></script>
+</body>
+</html>
